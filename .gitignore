@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.keras
+*.h5
+models/
+outputs/*.png
+outputs/*.npy
+app_error.log
+app_output.log
+.vscode/
+.idea/
+*.iml
+real_vs_fake/
+train/
+test/
