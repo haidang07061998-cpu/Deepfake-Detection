@@ -8,8 +8,10 @@ import pandas as pd
 
 IMG_SIZE = 224
 
-CNN_MODEL_PATH = "models/cnn_baseline (1).keras"
-EFF_MODEL_PATH = "models/efficientnet_b0 (1).keras"
+import os as _os
+_BASE = _os.path.dirname(_os.path.abspath(__file__))
+CNN_MODEL_PATH = _os.path.join(_BASE, "models/cnn_baseline (1).keras")
+EFF_MODEL_PATH = _os.path.join(_BASE, "models/efficientnet_b0 (1).keras")
 
 CNN_KEY = "CNN_Baseline"
 EFF_KEY = "EfficientNet_B0"
@@ -18,7 +20,7 @@ DEFAULT_THR = 0.5
 
 
 def load_thresholds():
-    thr_path = "outputs/results.csv"
+    thr_path = _os.path.join(_BASE, "outputs/results.csv")
     thr = {CNN_KEY: DEFAULT_THR, EFF_KEY: DEFAULT_THR}
     if os.path.exists(thr_path):
         try:
